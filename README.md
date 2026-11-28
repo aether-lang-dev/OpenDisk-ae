@@ -41,7 +41,7 @@ assignment; `_` bound inside a loop; `fs.hard_link`, used by the tests), and
 aeb v0.333 or later, which compiles the modules' `@source` C and Objective-C
 into the link itself.
 
-Tracking (not a floor): last verified on Aether 0.949.0 (2026-11-28), `./ci.sh`
+Tracking (not a floor): last verified on Aether 0.951.0 (2026-11-28), `./ci.sh`
 all green on Linux x86_64 under `xvfb-run` (build, unit suites, watch and
 native seams, driver specs). The macOS-only parts were not run. Nothing here
 uses `string.to_double` or `os.which`/`os.getcwd`.
