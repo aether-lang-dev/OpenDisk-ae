@@ -9,11 +9,10 @@ import bldr
 import aether
 import aether (source, output, no_closure_regen, lib)
 import build_support.aetherui (ui_backend)
-import std.os (platform)
 import std.os
 import std.string
 
-main() {
+aeb(cap, os) {
     bldr.build() {
         root = _get("root")
         ui = "${root}/aether-ui"
@@ -37,7 +36,7 @@ main() {
             // od_app.ae also imports `od_native` unconditionally (the
             // mac.volume/quicklook/trash/workspace/fda seam), gated the
             // same way as od_watch above.
-            if string.equals(platform(), "darwin") == 1 {
+            if string.equals(os.platform(), "darwin") == 1 {
                 lib("${root}/macae")
                 lib("${root}/opendisk/watch_mac")
                 lib("${root}/opendisk/native_mac")
