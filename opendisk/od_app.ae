@@ -64,34 +64,34 @@ const VB: float = 500.0
 
 struct App {
     // screens
-    picker: int,
-    analysis: int,
+    picker: ui.Widget,
+    analysis: ui.Widget,
     devices: ptr,           // ui.each of device rows
     recents: ptr,           // ui.each of recent-folder rows
-    recents_title: int,
-    fda_notice: int,        // "Full Disk Access is off" banner (macOS only)
-    fda_btn: int,
+    recents_title: ui.Widget,
+    fda_notice: ui.Widget,        // "Full Disk Access is off" banner (macOS only)
+    fda_btn: ui.Widget,
     // analysis widgets
-    title: int,
-    subtitle: int,
-    search_field: int,
+    title: ui.Widget,
+    subtitle: ui.Widget,
+    search_field: ui.Widget,
     crumbs: ptr,            // ui.each of crumb buttons
     list: ptr,              // ui.listbox of rows
-    summary: int,
-    name_btn: int,
-    size_btn: int,
-    status: int,
-    progress: int,
-    capacity: int,
-    total_lbl: int,
-    col_title: int,
-    col_sub: int,
-    col_notice: int,
-    col_delete: int,
-    col_progress: int,
+    summary: ui.Widget,
+    name_btn: ui.Widget,
+    size_btn: ui.Widget,
+    status: ui.Widget,
+    progress: ui.Widget,
+    capacity: ui.Widget,
+    total_lbl: ui.Widget,
+    col_title: ui.Widget,
+    col_sub: ui.Widget,
+    col_notice: ui.Widget,
+    col_delete: ui.Widget,
+    col_progress: ui.Widget,
     col_items: ptr,         // ui.each of collected items
     cid: int,
-    cwid: int,
+    cwid: ui.Widget,
     scene: ptr,
     overlay: int,
     // the scan
@@ -138,33 +138,33 @@ struct App {
 
 app_new() -> *App {
     a = malloc(sizeof(App)) as *App
-    a.picker = 0
-    a.analysis = 0
+    a.picker = 0 as ui.Widget
+    a.analysis = 0 as ui.Widget
     a.devices = null
     a.recents = null
-    a.recents_title = 0
-    a.fda_notice = 0
-    a.fda_btn = 0
-    a.title = 0
-    a.subtitle = 0
-    a.search_field = 0
+    a.recents_title = 0 as ui.Widget
+    a.fda_notice = 0 as ui.Widget
+    a.fda_btn = 0 as ui.Widget
+    a.title = 0 as ui.Widget
+    a.subtitle = 0 as ui.Widget
+    a.search_field = 0 as ui.Widget
     a.crumbs = null
     a.list = null
-    a.summary = 0
-    a.name_btn = 0
-    a.size_btn = 0
-    a.status = 0
-    a.progress = 0
-    a.capacity = 0
-    a.total_lbl = 0
-    a.col_title = 0
-    a.col_sub = 0
-    a.col_notice = 0
-    a.col_delete = 0
-    a.col_progress = 0
+    a.summary = 0 as ui.Widget
+    a.name_btn = 0 as ui.Widget
+    a.size_btn = 0 as ui.Widget
+    a.status = 0 as ui.Widget
+    a.progress = 0 as ui.Widget
+    a.capacity = 0 as ui.Widget
+    a.total_lbl = 0 as ui.Widget
+    a.col_title = 0 as ui.Widget
+    a.col_sub = 0 as ui.Widget
+    a.col_notice = 0 as ui.Widget
+    a.col_delete = 0 as ui.Widget
+    a.col_progress = 0 as ui.Widget
     a.col_items = null
     a.cid = 0
-    a.cwid = 0
+    a.cwid = 0 as ui.Widget
     a.scene = null
     a.overlay = 0
     a.root_path = ""
@@ -809,17 +809,17 @@ ask_delete(a: *App) {
     what = "item"
     if n != 1 { what = "items" }
     card = root_vstack(10)
-    _t = text(card, "Delete ${n} ${what}?")
+    _t = text(card as int, "Delete ${n} ${what}?")
     btn_label = "Delete "
     if native_trash_available() == 1 {
-        _m = text(card, "This moves the collected items to the Trash.")
+        _m = text(card as int, "This moves the collected items to the Trash.")
         btn_label = "Move to Trash: "
     } else {
-        _m = text(card, "This permanently deletes the collected items and can’t be undone.")
+        _m = text(card as int, "This permanently deletes the collected items and can’t be undone.")
     }
-    row = hstack(card, 8)
-    _c = btn(row, "Cancel") callback { cancel_delete(a) }
-    _d = btn(row, string.concat(btn_label, od_fmt.file_size(od_collector.total_bytes(a.col)))) callback {
+    row = hstack(card as int, 8)
+    _c = btn(row as int, "Cancel") callback { cancel_delete(a) }
+    _d = btn(row as int, string.concat(btn_label, od_fmt.file_size(od_collector.total_bytes(a.col)))) callback {
         confirm_delete(a)
     }
     a.overlay = overlay_modal(0, card, "center", 0, 0) callback { a.overlay = 0 }
@@ -843,11 +843,11 @@ finish_delete(a: *App) {
 ask_unmount(a: *App) {
     close_overlay(a)
     card = root_vstack(10)
-    _t = text(card, "Unmount ${a.root_name}?")
-    _m = text(card, "This clears the current scan data and returns to disk selection. It does not eject the disk.")
-    row = hstack(card, 8)
-    _c = btn(row, "Cancel") callback { cancel_unmount(a) }
-    _u = btn(row, "Unmount") callback { confirm_unmount(a) }
+    _t = text(card as int, "Unmount ${a.root_name}?")
+    _m = text(card as int, "This clears the current scan data and returns to disk selection. It does not eject the disk.")
+    row = hstack(card as int, 8)
+    _c = btn(row as int, "Cancel") callback { cancel_unmount(a) }
+    _u = btn(row as int, "Unmount") callback { confirm_unmount(a) }
     a.overlay = overlay_modal(0, card, "center", 0, 0) callback { a.overlay = 0 }
 }
 
@@ -1052,7 +1052,7 @@ refresh_collector(a: *App) {
         if tot > 0 { f = (od_collector.del_done(c) as float) / (tot as float) }
         _p = set_progress(a.col_progress, f)
         _h = set_hidden(a.col_progress, 0)
-        aether_ui_set_enabled(a.col_delete, 0)
+        aether_ui_set_enabled(a.col_delete as int, 0)
     } else if a.del_done_t > 0.0 {
         msg = "Freed ${od_fmt.file_size(od_collector.del_freed(c))}"
         nf = strarr.size(od_collector.del_failures(c))
@@ -1060,19 +1060,19 @@ refresh_collector(a: *App) {
         _t2 = set_text(a.col_title, msg)
         _s2 = set_text(a.col_sub, "")
         _h2 = set_hidden(a.col_progress, 1)
-        aether_ui_set_enabled(a.col_delete, 0)
+        aether_ui_set_enabled(a.col_delete as int, 0)
     } else if n == 0 {
         _t3 = set_text(a.col_title, "Drag files here to collect them for deletion")
         _s3 = set_text(a.col_sub, "")
         _h3 = set_hidden(a.col_progress, 1)
-        aether_ui_set_enabled(a.col_delete, 0)
+        aether_ui_set_enabled(a.col_delete as int, 0)
     } else {
         what = "items"
         if n == 1 { what = "item" }
         _t4 = set_text(a.col_title, od_fmt.file_size(od_collector.total_bytes(c)))
         _s4 = set_text(a.col_sub, "${n} ${what} collected")
         _h4 = set_hidden(a.col_progress, 1)
-        aether_ui_set_enabled(a.col_delete, 1)
+        aether_ui_set_enabled(a.col_delete as int, 1)
     }
     if a.col_notice != 0 {
         _nt = set_text(a.col_notice, c.notice)

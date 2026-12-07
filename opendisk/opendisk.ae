@@ -76,7 +76,6 @@ import od_collector (Item)
 import od_fmt
 import od_recent
 
-extern aether_ui_canvas_get_widget(canvas_id: int) -> int
 
 main() {
     a = app_new()
@@ -105,29 +104,29 @@ main() {
             }
             _hf1 = set_hidden(a.fda_notice, 1)
             _hf2 = set_hidden(a.fda_btn, 1)
-            a.devices = each("v", 6) callback |item: ptr, i: int, parent: int| {
+            a.devices = each("v", 6) callback |item: ptr, i: int, parent: Widget| {
                 d = item as *Device
                 // The closures take the device's values, not `item`: it is
                 // the each()'s element, borrowed for this call only.
                 dpath = d.path
                 dname = d.name
                 dused = d.used
-                row = hstack(parent, 10)
-                _go = btn(row, dname) callback { od_app.start_analysis(a, dpath, dname, dused) }
+                row = hstack(parent as int, 10)
+                _go = btn(row as int, dname) callback { od_app.start_analysis(a, dpath, dname, dused) }
                 if d.total > 0 {
-                    _u = text(row, "${od_fmt.decimal_no_fraction(d.used)} / ${od_fmt.decimal_no_fraction(d.total)}")
-                    pb = progressbar(row, od_devices.used_fraction(d))
+                    _u = text(row as int, "${od_fmt.decimal_no_fraction(d.used)} / ${od_fmt.decimal_no_fraction(d.total)}")
+                    pb = progressbar(row as int, od_devices.used_fraction(d))
                     _w = width(pb, 160)
                 }
             }
             a.recents_title = text("Recent Folders")
-            a.recents = each("v", 6) callback |item: ptr, i: int, parent: int| {
+            a.recents = each("v", 6) callback |item: ptr, i: int, parent: Widget| {
                 d = item as *Device
                 dpath = d.path
                 dname = d.name
-                row = hstack(parent, 10)
-                _go = btn(row, dname) callback { od_app.start_analysis(a, dpath, dname, 0) }
-                loc = text(row, dpath)
+                row = hstack(parent as int, 10)
+                _go = btn(row as int, dname) callback { od_app.start_analysis(a, dpath, dname, 0) }
+                loc = text(row as int, dpath)
                 text_truncate(loc, "middle")
                 context_menu_item(row, "Remove from List") callback {
                     od_recent_remove(a, dpath)
@@ -152,11 +151,11 @@ main() {
                 _sw = width(a.search_field, 280)
                 btn("Refresh") callback { od_app.rescan(a) }
             }
-            a.crumbs = each("h", 3) callback |item: ptr, i: int, parent: int| {
+            a.crumbs = each("h", 3) callback |item: ptr, i: int, parent: Widget| {
                 c = item as *Crumb
-                if i > 0 { _sep = text(parent, "›") }
+                if i > 0 { _sep = text(parent as int, "›") }
                 p = c.path
-                cb = btn(parent, c.label) callback { od_app.navigate_to(a, p) }
+                cb = btn(parent as int, c.label) callback { od_app.navigate_to(a, p) }
             }
             sv = splitview("h") {
                 lpane = vstack(4) {
@@ -167,36 +166,36 @@ main() {
                     }
                     a.summary = text("")
                     lsv = scrollview() {
-                        a.list = listbox(2) callback |item: ptr, i: int, row: int| {
+                        a.list = listbox(2) callback |item: ptr, i: int, row: Widget| {
                             r = item as *Row
-                            ic = file_icon(row, r.path)
+                            ic = file_icon(row as int, r.path)
                             image_size(ic, 16, 16)
-                            nm = text(row, r.name)
+                            nm = text(row as int, r.name)
                             if r.is_dir == 1 { _nb = style_font_bold(nm) }
                             loc = ""
                             if a.searching == 1 { loc = od_tree.parent_path(r.path) }
                             sub = row_subline(r, loc, a.home)
                             if string.length(sub) > 0 {
-                                st = text(row, sub)
+                                st = text(row as int, sub)
                                 _sc = style_text_color(st, 0.5, 0.5, 0.5)
                             }
-                            spacer(row)
+                            spacer(row as int)
                             if a.searching == 0 {
                                 long top = 1
                                 if list.size(a.rows) > 0 { top = od_view.row_at(a.rows, 0).size }
                                 if top < 1 { top = 1 }
                                 frac = (r.size as float) / (top as float)
                                 if frac > 0.0 {
-                                    bar = progressbar(row, frac)
+                                    bar = progressbar(row as int, frac)
                                     _bw = width(bar, 46)
                                 }
                             }
                             szt = "--"
                             if r.size_known == 1 { szt = od_fmt.file_size(r.size) }
-                            _sz = text(row, szt)
+                            _sz = text(row as int, szt)
                             chev = " "
                             if r.is_dir == 1 { chev = "›" }
-                            _ch = text(row, chev)
+                            _ch = text(row as int, chev)
                             // drag a row out (into the Collector, or another app)
                             if od_view.is_synthetic(r.path) == 0 { draggable(row, r.path) }
                             rp = r.path
@@ -224,7 +223,7 @@ main() {
                         cid = vg.scene_canvas(scene)
                         a.cid = cid
                         a.scene = scene
-                        a.cwid = aether_ui_canvas_get_widget(cid)
+                        a.cwid = ui.canvas_widget(cid)
                         _al = a11y_label(a.cwid, "Disk usage chart")
                         canvas_on_move(cid) callback |px: float, py: float| {
                             od_app.chart_move(a, vg.scene_px_to_vb_x(a.scene, px), vg.scene_px_to_vb_y(a.scene, py))
@@ -257,14 +256,14 @@ main() {
                             a.col_delete = btn("Delete") callback { od_app.ask_delete(a) }
                         }
                         a.col_progress = progressbar(0.0)
-                        a.col_items = each("v", 2) callback |item: ptr, i: int, parent: int| {
+                        a.col_items = each("v", 2) callback |item: ptr, i: int, parent: Widget| {
                             it = item as *Item
-                            row = hstack(parent, 6)
+                            row = hstack(parent as int, 6)
                             p = it.path
-                            _x = btn(row, "×") callback { od_app.uncollect(a, p) }
-                            _n = text(row, it.name)
-                            spacer(row)
-                            _s = text(row, od_fmt.file_size(it.size))
+                            _x = btn(row as int, "×") callback { od_app.uncollect(a, p) }
+                            _n = text(row as int, it.name)
+                            spacer(row as int)
+                            _s = text(row as int, od_fmt.file_size(it.size))
                         }
                     }
                 }
