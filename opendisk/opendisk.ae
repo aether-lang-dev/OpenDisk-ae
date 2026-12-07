@@ -53,7 +53,7 @@ import ui
 import ui (window, vstack, hstack, btn, text, enable_test_server, timer, each,
     listbox, on_select, splitview, scrollview, textfield, progressbar, spacer,
     shortcut, context_menu_item, draggable, on_file_drop, canvas_on_click, canvas_on_move,
-    width, height, fill_width, fill_height, set_hidden, a11y_label, a11y_role,
+    style_width, height, fill_width, fill_height, set_hidden, a11y_label, a11y_role,
     style_font_bold, style_font_size, style_text_color, text_truncate,
     edge_insets, file_icon, image_size)
 import vg.live (vg, canvas_region, region_set_animated)
@@ -116,7 +116,7 @@ main() {
                 if d.total > 0 {
                     _u = text(row as int, "${od_fmt.decimal_no_fraction(d.used)} / ${od_fmt.decimal_no_fraction(d.total)}")
                     pb = progressbar(row as int, od_devices.used_fraction(d))
-                    _w = width(pb, 160)
+                    _w = style_width(pb, 160)
                 }
             }
             a.recents_title = text("Recent Folders")
@@ -148,7 +148,7 @@ main() {
                 a.search_field = textfield("Search scanned files and folders") callback |q: string| {
                     od_app.set_query(a, q)
                 }
-                _sw = width(a.search_field, 280)
+                _sw = style_width(a.search_field, 280)
                 btn("Refresh") callback { od_app.rescan(a) }
             }
             a.crumbs = each("h", 3) callback |item: ptr, i: int, parent: Widget| {
@@ -187,7 +187,7 @@ main() {
                                 frac = (r.size as float) / (top as float)
                                 if frac > 0.0 {
                                     bar = progressbar(row as int, frac)
-                                    _bw = width(bar, 46)
+                                    _bw = style_width(bar, 46)
                                 }
                             }
                             szt = "--"
@@ -272,7 +272,7 @@ main() {
             // Status bar
             hstack(8) {
                 a.progress = progressbar(0.0)
-                _pw = width(a.progress, 120)
+                _pw = style_width(a.progress, 120)
                 a.status = text("")
                 spacer()
                 a.capacity = text("")
