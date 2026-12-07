@@ -35,16 +35,17 @@ so it doesn't need to exist there. See [macae](https://github.com/aether-lang-de
 if you don't have a sibling checkout yet — `mac.fsevents`, `mac.volume`,
 `mac.quicklook`, `mac.trash`, `mac.workspace` and `mac.fda` are used today.
 
-The port builds against Aether ≥ 0.841.0, the floor shared by the whole Aether
-family (the code itself needs 0.717.0: a trailing block on a struct-field
-assignment; `_` bound inside a loop; `fs.hard_link`, used by the tests), and
-aeb v0.333 or later, which compiles the modules' `@source` C and Objective-C
-into the link itself.
+The port builds against Aether ≥ 0.974.0 and aether-ui 1cb4c82e or later:
+widget handles are aether-ui's distinct type `ui.Widget`, and "no widget" is
+`ui.NO_WIDGET`, a module-level constant of that type, which compiles from
+Aether 0.974.0 (aether #4003). It needs aeb v0.351 or later, which compiles the
+modules' `@source` C and Objective-C into the link and seals build files, so
+`opendisk/.build.ae` declares the `os` capability it uses.
 
-Tracking (not a floor): last verified on Aether 0.958.0 (2026-12-01), `./ci.sh`
-all green on Linux x86_64 under `xvfb-run` (build, unit suites, watch and
-native seams, driver specs). The macOS-only parts were not run. Nothing here
-uses `string.to_double` or `os.which`/`os.getcwd`.
+Last verified on Aether 0.974.0 and aeb v0.351 (2026-12-07): `./ci.sh` all
+green on Linux x86_64 under `xvfb-run` (build, unit suites, watch and native
+seams, driver specs), and the build on macOS arm64. The macOS-only parts were
+not run.
 
 ## Build, run, test
 
