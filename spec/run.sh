@@ -82,7 +82,13 @@ for s in "${SPECS[@]}"; do
     rc=$?
     stop_app "$pid"
     pass="$(printf '%s\n' "$out" | grep -a -o '[0-9]* passing' | tail -1)"
-    if [ "$rc" -eq 0 ] && ! printf '%s\n' "$out" | grep -aq 'failing'; then
+    # A spec that skips itself (std.spec's skip_all_if: incremental_rescan off
+    # macOS, where od_watch is the stub) passes 0 and fails 0; say it skipped
+    # and why, not "OK (0 passing)", which reads as a spec that ran nothing.
+    skipped="$(printf '%s\n' "$out" | grep -a -o 'suite skipped.*' | tail -1 | sed "s/$(printf '\033')\\[[0-9;]*m//g")"
+    if [ "$rc" -eq 0 ] && [ -n "$skipped" ] && ! printf '%s\n' "$out" | grep -aq 'failing'; then
+        echo "  SKIP opendisk_$s (${skipped#suite skipped: })"
+    elif [ "$rc" -eq 0 ] && ! printf '%s\n' "$out" | grep -aq 'failing'; then
         echo "  OK   opendisk_$s (${pass:-?})"
     else
         echo "  FAIL opendisk_$s (${pass:-0 passing})"
