@@ -35,8 +35,8 @@ so it doesn't need to exist there. See [macae](https://github.com/aether-lang-de
 if you don't have a sibling checkout yet — `mac.fsevents`, `mac.volume`,
 `mac.quicklook`, `mac.trash`, `mac.workspace` and `mac.fda` are used today.
 
-The port builds against Aether ≥ 0.974.0 and aether-ui 1cb4c82e or later:
-widget handles are aether-ui's distinct type `ui.Widget`, and "no widget" is
+The port builds against Aether ≥ 0.984.0 (it tracks the current release and
+supports nothing older) and aether-ui 1cb4c82e or later: widget handles are aether-ui's distinct type `ui.Widget`, and "no widget" is
 `ui.NO_WIDGET`, a module-level constant of that type, which compiles from
 Aether 0.974.0 (aether #4003). It needs aeb v0.351 or later, which compiles the
 modules' `@source` C and Objective-C into the link and seals build files, so
