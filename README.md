@@ -42,9 +42,11 @@ Aether 0.974.0 (aether #4003). It needs aeb v0.351 or later, which compiles the
 modules' `@source` C and Objective-C into the link and seals build files, so
 `opendisk/.build.ae` declares the `os` capability it uses.
 
-Last verified on Aether 0.974.0 and aeb v0.351 (2026-12-07): `./ci.sh` all
-green on Linux x86_64 under `xvfb-run` (build, unit suites, watch and native
-seams, driver specs), and the build on macOS arm64; on macOS, the FSEvents
+Last verified on Aether 0.984.0 and aeb v0.353 (2026-12-12; tracking-only, no
+source change): `./ci.sh` all green on Linux x86_64 (ae-x64) with aether-ui at
+3aa8ff60 (build, unit suites, watch and native seams, driver specs). Before that
+on Aether 0.974.0 and aeb v0.351 (2026-12-07): the same on Linux, and the build
+on macOS arm64; on macOS, the FSEvents
 incremental-rescan spec passes (2) under `AETHER_UI_HEADLESS=1 bash spec/run.sh
 incremental_rescan`, which never puts a window on screen. Off macOS that spec
 reports SKIP: there the watcher is the stub.
