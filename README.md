@@ -35,17 +35,17 @@ so it doesn't need to exist there. See [macae](https://github.com/aether-lang-de
 if you don't have a sibling checkout yet — `mac.fsevents`, `mac.volume`,
 `mac.quicklook`, `mac.trash`, `mac.workspace` and `mac.fda` are used today.
 
-The port builds against Aether ≥ 0.984.0 (it tracks the current release and
+The port builds against Aether ≥ 0.985.0 (it tracks the current release and
 supports nothing older) and aether-ui 1cb4c82e or later: widget handles are aether-ui's distinct type `ui.Widget`, and "no widget" is
 `ui.NO_WIDGET`, a module-level constant of that type, which compiles from
 Aether 0.974.0 (aether #4003). It needs aeb v0.351 or later, which compiles the
 modules' `@source` C and Objective-C into the link and seals build files, so
 `opendisk/.build.ae` declares the `os` capability it uses.
 
-Last verified on Aether 0.984.0 and aeb v0.353 (2026-12-12; tracking-only, no
+Last verified on Aether 0.985.0 and aeb v0.353 (2026-12-13; tracking-only, no
 source change): `./ci.sh` all green on Linux x86_64 (ae-x64) with aether-ui at
 3aa8ff60 (build, unit suites, watch and native seams, driver specs). Before that
-on Aether 0.974.0 and aeb v0.351 (2026-12-07): the same on Linux, and the build
+on Aether 0.984.0 (2026-12-12, the same), and on Aether 0.974.0 and aeb v0.351 (2026-12-07): the same on Linux, and the build
 on macOS arm64; on macOS, the FSEvents
 incremental-rescan spec passes (2) under `AETHER_UI_HEADLESS=1 bash spec/run.sh
 incremental_rescan`, which never puts a window on screen. Off macOS that spec
