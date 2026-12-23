@@ -44,7 +44,7 @@ the modules' `@source` C and Objective-C into the link and seals build files, so
 `opendisk/.build.ae` declares the `os` capability it uses.
 
 Last verified on Aether 0.1020.0 and aeb v0.356 (2026-12-23; tracking-only, no
-source change) on macOS arm64 with aether-ui at 8809dc45: build, unit suites,
+source change) on macOS arm64 with aether-ui at e0b8f325 plus one local keyboard commit: build, unit suites,
 watch and native seams, and the headless incremental-rescan spec (2); the other
 driver specs were not run. Before that on Aether 0.985.0 and aeb v0.353
 (2026-12-13): `./ci.sh` all green on Linux x86_64 (ae-x64) with aether-ui at
