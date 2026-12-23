@@ -35,15 +35,19 @@ so it doesn't need to exist there. See [macae](https://github.com/aether-lang-de
 if you don't have a sibling checkout yet — `mac.fsevents`, `mac.volume`,
 `mac.quicklook`, `mac.trash`, `mac.workspace` and `mac.fda` are used today.
 
-The port builds against Aether ≥ 0.985.0 (it tracks the current release and
+The port builds against Aether ≥ 0.1020.0 (it tracks the current release and
 supports nothing older) and aether-ui 1cb4c82e or later: widget handles are aether-ui's distinct type `ui.Widget`, and "no widget" is
 `ui.NO_WIDGET`, a module-level constant of that type, which compiles from
-Aether 0.974.0 (aether #4003). It needs aeb v0.351 or later, which compiles the
-modules' `@source` C and Objective-C into the link and seals build files, so
+Aether 0.974.0 (aether #4003). It needs aeb v0.354 or later: aether-ui's
+`ui_backend` build helper uses `define()`, which that release added. aeb compiles
+the modules' `@source` C and Objective-C into the link and seals build files, so
 `opendisk/.build.ae` declares the `os` capability it uses.
 
-Last verified on Aether 0.985.0 and aeb v0.353 (2026-12-13; tracking-only, no
-source change): `./ci.sh` all green on Linux x86_64 (ae-x64) with aether-ui at
+Last verified on Aether 0.1020.0 and aeb v0.356 (2026-12-23; tracking-only, no
+source change) on macOS arm64 with aether-ui at 8809dc45: build, unit suites,
+watch and native seams, and the headless incremental-rescan spec (2); the other
+driver specs were not run. Before that on Aether 0.985.0 and aeb v0.353
+(2026-12-13): `./ci.sh` all green on Linux x86_64 (ae-x64) with aether-ui at
 3aa8ff60 (build, unit suites, watch and native seams, driver specs). Before that
 on Aether 0.984.0 (2026-12-12, the same), and on Aether 0.974.0 and aeb v0.351 (2026-12-07): the same on Linux, and the build
 on macOS arm64; on macOS, the FSEvents
