@@ -20,6 +20,9 @@ aeb(cap, os) {
             source("opendisk.ae")
             output("opendisk")
             lib(ui)
+            // vg draws with ae2d, aether-ui's submodule (`git submodule update
+            // --init` in that checkout).
+            lib("${ui}/deps/ae2d")
             // The C and ObjC the modules ship via @source (od_stat, od_text,
             // macae's) need no naming here: aeb compiles every imported
             // module's @source into the link, the ObjC apart and without

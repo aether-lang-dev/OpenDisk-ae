@@ -27,6 +27,9 @@ scm/
 symlinks** into `../aether-ui` and `../macae`. Point them at another checkout
 to build against it. The build takes aether-ui's `ui` and `vg` modules and
 its per-OS backend link setup from there, so nothing here duplicates them.
+`vg` draws with [ae2d](https://github.com/aether-lang-dev/ae2d), aether-ui's
+git submodule `deps/ae2d`: run `git submodule update --init` in that aether-ui
+checkout. `opendisk/.build.ae` puts it on the module path.
 (On Windows, clone with `core.symlinks=true`.)
 
 `opendisk/.build.ae` only follows the `macae` symlink on a macOS build

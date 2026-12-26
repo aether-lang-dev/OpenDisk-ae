@@ -16,6 +16,9 @@ echo "=== build (aeb opendisk/.build.ae, driver enabled) ==="
 if [ ! -d aether-ui/ui ]; then
     echo "  FAIL: ./aether-ui does not reach an aether-ui checkout"; exit 1
 fi
+if [ ! -f aether-ui/deps/ae2d/ae2d/scene.ae ]; then
+    echo "  FAIL: aether-ui/deps/ae2d is empty: git -C aether-ui submodule update --init"; exit 1
+fi
 if AETHER_UI_WITH_DRIVER=1 aeb opendisk/.build.ae > target.build.log 2>&1 \
         && [ -x target/build/opendisk/bin/opendisk ]; then
     echo "  OK   opendisk built"
